@@ -140,6 +140,7 @@ def get_item_by_id(id):
         return result[0]
     else:
         return None 
+
 def add_item(
         category_id,
         quantity,
@@ -191,3 +192,111 @@ DELETE FROM ITEM
 WHERE ID = %s;
 '''
     return delete_query(query, (id, ))
+
+#Spec Queries
+def get_specs():
+    query = '''
+SELECT * FROM SPECS;
+'''
+    return select_query(query)
+
+def get_specs_by_id(id):
+    query = '''
+SELECT * FROM SPECS
+WHERE ID = %s;
+'''
+    result = select_query(query, (id,))
+    if len(result) > 0:
+        return result[0]
+    else:
+        return None
+
+def get_specs_by_item_id(item_id):
+    query = '''
+SELECT * FROM SPECS
+WHERE ITEM_ID = %s; 
+'''
+    return select_query(query, (item_id,))
+
+def add_spec(
+        item_id,
+        type,
+        text_val=None,
+        numeric_val=None,
+        unit=None
+):
+    query= '''
+INSERT INTO SPECS 
+(ITEM_ID, TYPE, TEXT_VAL, NUMERIC_VAL, UNIT)
+VALUES (%s, %s, %s, %s, %s)
+'''
+    values = (item_id, type, text_val, numeric_val, unit)
+    return insert_query(query, values)
+
+def update_spec(
+        spec_id,
+        item_id,
+        type,
+        text_val=None,
+        numeric_val=None,
+        unit=None
+):
+    query = '''
+UPDATE SPECS
+SET
+ITEM_ID = %s,
+TYPE = %s,
+TEXT_VAL = %s,
+NUMERIC_VAL = %s,
+UNIT = %s
+WHERE ID = %s;
+'''
+    values = (item_id, type, text_val, numeric_val, unit, spec_id)
+    return update_query(query, values)
+
+def delete_spec(id):
+    query = '''
+DELETE FROM SPECS
+WHERE ID = %s;
+'''
+    return delete_query(query, (id,))
+
+#System Component Bridge Queries
+def get_system_components():
+    query = '''
+SELECT * FROM SYSTEM_COMPONENT;
+'''
+    return select_query(query)
+
+def get_system_components_by_item_id(item_id):
+    query = '''
+SELECT * FROM SYSTEM_COMPONENT
+WHERE ITEM_ID = %s;
+'''
+    return select_query(query, (item_id,))
+
+def get_system_component_by_component_id(component_id):
+    query = '''
+SELECT * FROM SYSTEM_COMPONENT
+WHERE COMPONENT_ID = %s;
+'''
+    result = select_query(query, (component_id,))
+    if len(result) > 0:
+        return result[0]
+    else:
+        return None
+
+def add_system_component(item_id,component_id):
+    query = '''
+INSERT INTO SYSTEM_COMPONENT
+(ITEM_ID, COMPONENT_ID)
+VALUES (%s, %s);
+'''
+    insert_query(query, (item_id, component_id))
+
+def delete_system_component(item_id, component_id):
+    query = '''
+DELETE FROM SYSTEM_COMPONENT
+WHERE ITEM_ID = %s AND COMPONENT_ID = %s
+'''
+    return delete_query(query, (item_id,component_id))
